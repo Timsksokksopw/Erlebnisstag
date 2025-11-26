@@ -84,6 +84,7 @@
             const password = document.getElementById('password').value;
             
             if (username === validUser && password === validPass) {
+                sessionStorage.setItem('level1_completed', 'true');
                 alert('✅ Erfolgreich! Weiter zu Level 2...');
                 window.location.href = 'level2.html';
             } else {
