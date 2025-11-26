@@ -48,17 +48,17 @@
             background: black;
             padding: 40px;
             margin: 20px 0;
-            min-height: 150px;
+            min-height: 250px;
+            position: relative;
         }
         #secretButton {
             background: black;
             color: black;
-            border: 1px solid black;
+            border: none;
             padding: 15px 30px;
-            cursor: pointer;
+            cursor: default;
             position: absolute;
-            left: 50px;
-            top: 20px;
+            opacity: 0.01;
         }
     </style>
 </head>
@@ -73,25 +73,35 @@
         
         <div class="hint">
             💡 Auf dieser Seite gibt es einen versteckten Button.<br>
-            Er ist irgendwo auf der Seite versteckt!<br>
-            Tipp: Nutze den Inspector (F12)!
+            Er ist sehr gut versteckt - einfach suchen hilft nicht!<br>
+            Tipp: Nutze den Inspector (F12) und untersuche das HTML!
         </div>
         
         <div class="white-box">
-            <p>🔍 Der unsichtbare Button ist irgendwo hier...</p>
-            <p>Kannst du ihn finden?</p>
+            <p>🔍 Der unsichtbare Button ist irgendwo...</p>
+            <p>Aber wo genau? 🤔</p>
         </div>
 
-        <div class="black-area" style="position: relative;">
+        <div class="black-area">
             <button id="secretButton" onclick="nextLevel()">WEITER ZU LEVEL 4</button>
         </div>
         
         <p style="color: #ffaa00;">
-            💡 Tipp: Schau im Inspector nach dem Button!
+            💡 Profi-Tipp: Im Inspector kannst du Elemente finden UND ihre Eigenschaften ändern!
+        </p>
         </p>
     </div>
 
     <script>
+        // Zufällige Position für den Button beim Laden
+        window.onload = function() {
+            const button = document.getElementById('secretButton');
+            const randomLeft = Math.floor(Math.random() * 400) + 20;
+            const randomTop = Math.floor(Math.random() * 150) + 20;
+            button.style.left = randomLeft + 'px';
+            button.style.top = randomTop + 'px';
+        };
+        
         function nextLevel() {
             alert('🎉 Du hast den Button gefunden!');
             window.location.href = 'level4.html';
